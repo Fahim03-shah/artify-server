@@ -5,7 +5,7 @@ import artworksRouter from './routes/artworks.js';
 import artworkManageRouter from './routes/artworkManage.js';
 import likesRouter from './routes/likes.js';
 import favoritesRouter from './routes/favorites.js';
-// @imports
+import artistsRouter from './routes/artists.js';
 
 const app = express();
 
@@ -34,7 +34,7 @@ app.use('/artworks', artworksRouter);
 app.use('/artworks', artworkManageRouter);
 app.use('/artworks', likesRouter);
 app.use('/favorites', favoritesRouter);
-// @mounts
+app.use('/artists', artistsRouter);
 
 app.use((req, res) => {
   res.status(404).json({ message: `No route found for ${req.method} ${req.path}` });
