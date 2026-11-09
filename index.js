@@ -3,6 +3,7 @@ import express from 'express';
 import cors from 'cors';
 import artworksRouter from './routes/artworks.js';
 import artworkManageRouter from './routes/artworkManage.js';
+import likesRouter from './routes/likes.js';
 // @imports
 
 const app = express();
@@ -30,6 +31,7 @@ app.get('/health', (req, res) => {
 
 app.use('/artworks', artworksRouter);
 app.use('/artworks', artworkManageRouter);
+app.use('/artworks', likesRouter);
 // @mounts
 
 app.use((req, res) => {
