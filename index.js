@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
+import artworksRouter from './routes/artworks.js';
 // @imports
 
 const app = express();
@@ -26,6 +27,7 @@ app.get('/health', (req, res) => {
   res.json({ ok: true, time: new Date().toISOString() });
 });
 
+app.use('/artworks', artworksRouter);
 // @mounts
 
 app.use((req, res) => {
